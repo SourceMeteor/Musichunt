@@ -151,4 +151,190 @@
     .section-header {
       display: flex;
       align-items: flex-end;
-      
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .track-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .track-card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-hover);
+      border-color: rgba(124, 58, 237, 0.5);
+    }
+
+    .cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 28% 28%, #7c3aed, transparent 58%),
+        radial-gradient(circle at 76% 74%, #06b6d4, transparent 58%),
+        #12121d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .cover-label {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 8, 12, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .track-card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #fff;
+      color: #08080c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      padding-left: 3px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .track-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.3rem;
+    }
+
+    .track-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .track-id {
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #c4b5fd;
+      background: rgba(124, 58, 237, 0.18);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .track-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="./" class="logo">
+        <span class="logo-dot"></span>
+        MusicHaunt
+      </a>
+      <nav>
+        <a href="#library">Library</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">MusicHaunt Library</div>
+      <h1>Sounds that linger in the <span>dark</span>.</h1>
+      <p>
+        Browse the MusicHaunt music library and open a release directly.
+      </p>
+      <a href="#library" class="cta-btn">Open Library</a>
+    </section>
+
+    <section id="library">
+      <div class="section-header">
+        <h2>Library</h2>
+        <span>1 Release</span>
+      </div>
+
+      <div class="library-grid">
+        <a href="/m/Electrosouls/001" class="track-card">
+          <div class="cover">
+            <span class="cover-label">ELECTROSOULS</span>
+            <div class="play-overlay">
+              <div class="play-circle">&#9654;</div>
+            </div>
+          </div>
+          <div class="track-meta">
+            <h3 class="track-title">Electrosouls</h3>
+            <span class="track-id">001</span>
+          </div>
+          <p class="track-desc">Go to /m/Electrosouls/001</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 MusicHaunt</span>
+    <span>Music Library</span>
+  </footer>
+</body>
+</html>
